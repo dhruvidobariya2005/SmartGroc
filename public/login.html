@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+    body { font-family: Arial; background:#f2f2f2; display:flex; justify-content:center; align-items:center; height:100vh;}
+    .login-container { background:#fff; padding:30px 40px; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.2); width:350px;}
+    .logo { font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 5px; letter-spacing: -1.5px; color: #4CAF50; }
+    .logo span { color: #FF9900; font-weight: 400; }
+    h2 { text-align:center; margin-bottom:20px; font-size: 18px; color: #666; margin-top: 0; }
+    input[type="text"], input[type="password"] { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+    label { font-size:14px; }
+    .login-container button { width:100%; padding:10px; background:#4CAF50; color:#fff; border:none; border-radius:5px; cursor:pointer; font-size:16px; }
+    .login-container button:hover { background:#45a049; }
+    .signup-link { text-align:center; margin-top:15px; }
+    .signup-link a { text-decoration:none; color:#4CAF50; }
+    .signup-link a:hover { text-decoration:underline; }
+    .error { color:red; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="login-container">
+<div class="logo">SmartGroc<span>.com</span></div>
+<h2>Login</h2>
+<form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <label><input type="checkbox" id="rememberMe"> Remember Me</label>
+    <p class="error" id="errorMsg"></p>
+    <button type="submit">Login</button>
+</form>
+<div class="signup-link">
+    Don't have an account? <a href="signup.html">Sign Up</a>
+</div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+const form = document.getElementById('loginForm');
+const errorMsg = document.getElementById('errorMsg');
+
+window.addEventListener('load', () => {
+    const rememberedUser = JSON.parse(localStorage.getItem('rememberedUser'));
+    if (rememberedUser) {
+        document.getElementById('username').value = rememberedUser.username;
+        // Password shouldn't be auto-filled for security, but we'll follow previous pattern if desired
+        // Previous pattern used b64, but we don't have b64 on server anymore.
+    }
+});
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+
+    const data = await API.login(username, password);
+    
+    if (data.error) {
+        errorMsg.textContent = data.error;
+    } else {
+        if (rememberMe) {
+            localStorage.setItem('rememberedUser', JSON.stringify({ username }));
+        } else {
+            localStorage.removeItem('rememberedUser');
+        }
+        window.location.href = "dashboard.html";
+    }
+});
+</script>
+</body>
+</html>

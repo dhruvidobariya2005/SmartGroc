@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartGroc | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 100vw;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: #F2F8F2;
+      transition: background 0.3s, color 0.3s;
+    }
+    /* Dark theme */
+    body.dark-theme { background: #1a1a2e; color: #e0e0e0; }
+    body.dark-theme header { background: #16213e; border-bottom-color: #0f3460; }
+    body.dark-theme header h1 { color: #4ade80; }
+    body.dark-theme nav ul li a { color: #a0aec0; }
+    body.dark-theme nav ul li a.active { color: #4ade80; }
+    body.dark-theme .dashboard-title { color: #4ade80; }
+    body.dark-theme .category-buttons button { background: #16213e; color: #a0c4a0; border-color: #0f3460; }
+    body.dark-theme .category-buttons button.selected,
+    body.dark-theme .category-buttons button:hover { background: #0f3460; color: #4ade80; }
+    body.dark-theme .product-card { background: #16213e; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    body.dark-theme .product-info h3 { color: #e0e0e0; }
+    body.dark-theme .profile-dropdown { background: #16213e; }
+    body.dark-theme .profile-dropdown a { color: #e0e0e0; border-color: #0f3460; }
+    body.dark-theme .profile-dropdown a:hover { background: #1a1a2e; }
+    body.dark-theme .profile-dropdown .logout-link { color: #f87171; }
+    body.dark-theme .modal-content { background: #16213e; color: #e0e0e0; }
+    header {
+      background: #4CAF50;
+      color: #333;
+      padding: 25px 20px 25px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    header h1.logo {
+      color: white;
+      font-size: 38px;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1.logo span {
+      color: #FF9900;
+      font-weight: 400;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #222;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    nav ul li a.active {
+      color: white;
+    }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+    /* Profile Avatar in Navbar */
+    .profile-nav-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .profile-nav-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: #e8f5e9;
+    }
+    .profile-nav-avatar:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .profile-dropdown {
+      display: none;
+      position: absolute;
+      top: 54px;
+      right: 0;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      min-width: 190px;
+      z-index: 1000;
+      overflow: hidden;
+      animation: fadeSlideIn 0.18s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .profile-dropdown.open { display: block; }
+    .profile-dropdown-header {
+      background: #4CAF50;
+      color: white;
+      padding: 14px 18px 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .profile-dropdown-header small {
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.85;
+      display: block;
+    }
+    .profile-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid #f5f5f5;
+      transition: background 0.15s;
+    }
+    .profile-dropdown a:last-child { border-bottom: none; }
+    .profile-dropdown a:hover { background: #f5faf5; }
+    .profile-dropdown .logout-link { color: #e53935; }
+    .profile-dropdown .logout-link:hover { background: #fff5f5; }
+    .dashboard-title {
+      text-align: center;
+      padding: 30px 0 10px;
+      color: #218a3b;
+      font-size: 28px;
+      margin: 0;
+    }
+    .category-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+    .category-buttons button {
+      background: #FFFFFF;
+      color: #219A3F;
+      border: 1.5px solid #B3EDBC;
+      border-radius: 8px;
+      padding: 7px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .category-buttons button.selected,
+    .category-buttons button:hover {
+      background: #B3EDBC;
+      color: #1b744a;
+      border-color: #219A3F;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 30px 80px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 17px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.17);
+    }
+    .product-card img {
+      width: 90%;
+      height: 140px;
+      margin: 16px auto 0;
+      display: block;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #f4f4f2;
+    }
+    .product-info {
+      padding: 17px 12px 0 12px;
+    }
+    .product-info h3 {
+      margin: 7px 0 2px 0;
+      font-size: 18px;
+    }
+    .price {
+      color: #ff6600;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 5px 0 3px 0;
+    }
+    .desc {
+      font-size: 14px;
+      color: #555;
+      margin: 3px 0 14px 0;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 15px 16px 15px;
+      gap: 8px;
+    }
+    .btn {
+      padding: 8px 17px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .btn-cart {
+      background: #ff9600;
+      color: white;
+    }
+    .btn-cart:hover {
+      background: #e07700;
+    }
+    .btn-view {
+      background: #25ba56;
+      color: white;
+    }
+    .btn-view:hover {
+      background: #1d8d41;
+    }
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      overflow: auto; /* Fallback */
+    }
+    .modal-content {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      max-width: 90%;
+      max-height: 85vh; /* 85% of viewport height */
+      overflow-y: auto; /* Scrollable vertically */
+      text-align: center;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #777;
+    }
+    /* Comparison Table Styles */
+    .comparison-section {
+      margin-top: 25px;
+      text-align: left;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+    .comparison-section h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    .comparison-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #f9f9f9;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .comparison-row:hover {
+      background: #f8faf8;
+    }
+    .comparison-row.best-deal {
+      background: #e8f5e9;
+      border: 1px solid #4CAF50;
+    }
+    .platform-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .platform-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .platform-price {
+      font-weight: bold;
+      color: #333;
+    }
+    .best-badge {
+      background: #4CAF50;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .btn-buy-now {
+      padding: 4px 10px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-buy-now:hover {
+      background: #388E3C;
+    }
+    body.dark-theme .comparison-section { border-top-color: #0f3460; }
+    body.dark-theme .comparison-section h3 { color: #4ade80; }
+    body.dark-theme .comparison-row:hover { background: #1a1a2e; }
+    body.dark-theme .comparison-row.best-deal { background: #0f3460; border-color: #4ade80; }
+    body.dark-theme .platform-price { color: #e0e0e0; }
+    body.dark-theme .comparison-row { border-bottom-color: #0f3460; }
+    footer {
+      background-color: #333;
+      color: #4CAF50;
+      text-align: center;
+      padding: 20px;
+    }
+    footer a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+    
+    /* Notification Styles */
+    .notif-wrapper {
+      position: relative;
+      margin-right: 15px;
+    }
+    .notif-bell {
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 5px;
+      border-radius: 50%;
+      display: none; /* Hidden by default */
+    }
+    .notif-dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: white;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      z-index: 1001;
+      overflow: hidden;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .notif-dropdown.open {
+      display: block;
+    }
+    .notif-header {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 15px;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+    .notif-refresh-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .notif-refresh-btn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    .notif-item {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+      color: #333;
+    }
+    .notif-item:last-child {
+      border-bottom: none;
+    }
+    .notif-item.expired {
+      border-left: 4px solid #ff4444;
+    }
+    .notif-item b {
+      color: #ff4444;
+    }
+    .notif-empty {
+      padding: 20px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+    body.dark-theme .notif-dropdown {
+      background: #16213e;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    body.dark-theme .notif-item {
+      color: #e0e0e0;
+      border-bottom-color: #0f3460;
+    }
+    body.dark-theme .notif-header {
+      background: #4ade80;
+      color: #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="logo">SmartGroc<span>.com</span></h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="cart.html">My Groceries</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="smart-suggestions.html">Suggestions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <div class="notif-wrapper">
+            <div class="notif-bell" id="notifBell" onclick="toggleNotifDropdown(event)">
+              🔔<span class="notif-badge" id="notifBadge">0</span>
+            </div>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Alerts (<span id="notifCount">0</span>)</span>
+                <button class="notif-refresh-btn" onclick="event.stopPropagation(); loadAlerts()">Refresh</button>
+              </div>
+              <div id="notifList">
+                <div class="notif-empty">No new alerts</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="profile-nav-wrapper">
+            <img id="navProfileAvatar" class="profile-nav-avatar" src="" alt="Profile" onclick="toggleProfileDropdown(event)">
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="profile-dropdown-header">
+                <span id="dropdownName">My Account</span>
+                <small id="dropdownEmail"></small>
+              </div>
+              <a href="profile.html">&#128100; My Profile</a>
+              <a href="#" class="logout-link" onclick="doLogout(event)">&#128682; Logout</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <h2 class="dashboard-title">Welcome to Your Dashboard</h2>
+
+  <div class="category-buttons">
+    <button class="selected">All</button>
+    <button>Vegetables</button>
+    <button>Fruits</button>
+    <button>Dairy</button>
+    <button>Snacks</button>
+    <button>Beverages</button>
+    <button>Staples</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+      <!-- Products will be loaded here dynamically -->
+  </div>
+
+  <div id="itemModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <img id="modalImg" src="" alt="" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+      <h2 id="modalTitle"></h2>
+      <p id="modalPrice" style="color: #ff6600; font-weight: bold;"></p>
+      <p id="modalDesc"></p>
+      <div style="margin: 20px 0; font-size: 14px; color: #666; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+          <div>
+            Mfg Date: <input type="date" id="modalMfg" onchange="handleModalDateChange()" style="border: 1px solid #ddd; border-radius: 4px; padding: 5px;">
+          </div>
+          <div>
+            Expiry Date: <input type="date" id="modalExp" style="border: 1px solid #ddd; border-radius: 4px; padding: 5px;">
+          </div>
+      </div>
+      
+      <!-- Comparison Section -->
+      <div class="comparison-section">
+          <h3><span style="font-size: 20px;">📊</span> Price Comparison</h3>
+          <div id="comparisonList">
+              <p style="font-size: 14px; color: #888;">Fetching best deals...</p>
+          </div>
+      </div>
+
+      <button class="btn btn-cart" id="modalAddBtn" style="width: 100%; margin-top: 20px;">Add to SmartGroc Cart</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SmartGroc. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+  </footer>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = API.getUser();
+    if (!user) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const modal = document.getElementById('itemModal');
+    const productGrid = document.getElementById('productGrid');
+    const products = await API.getProducts();
+    const categoryButtons = document.querySelectorAll('.category-buttons button');
+
+    function renderProducts(items) {
+        productGrid.innerHTML = '';
+        items.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const defaultExp = new Date();
+            defaultExp.setDate(defaultExp.getDate() + 7);
+            const defaultExpStr = defaultExp.toISOString().split('T')[0];
+
+            card.innerHTML = `
+                <img src="${product.image_url}" alt="${product.name}">
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p class="price">₹${product.price} per unit</p>
+                    <p class="desc">${product.description}</p>
+                    <div style="margin-top: 10px; font-size: 12px; color: #666; display: flex; flex-direction: column; gap: 5px;">
+                        <div>
+                          Mfg: <input type="date" id="mfg-${product.id}" value="${new Date().toISOString().split('T')[0]}" onchange="handleMfgChange(${product.id})" style="border: 1px solid #ddd; border-radius: 4px; padding: 2px;">
+                        </div>
+                        <div>
+                          Exp: <input type="date" id="exp-${product.id}" value="${defaultExpStr}" style="border: 1px solid #ddd; border-radius: 4px; padding: 2px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    <button class="btn btn-view" onclick="viewDetails(${product.id})">View Details</button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+    }
+
+    // Category Filtering
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryButtons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            const category = btn.textContent;
+            if (category === 'All') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        });
+    });
+
+    window.addToCart = async (productId, isFromModal = false) => {
+        let expiryDate, mfgDate;
+        if (isFromModal) {
+            expiryDate = document.getElementById('modalExp').value;
+            mfgDate = document.getElementById('modalMfg').value;
+        } else {
+            const expiryBtn = document.getElementById(`exp-${productId}`);
+            const mfgBtn = document.getElementById(`mfg-${productId}`);
+            expiryDate = expiryBtn ? expiryBtn.value : null;
+            mfgDate = mfgBtn ? mfgBtn.value : null;
+        }
+        
+        const today = new Date().toISOString().split('T')[0];
+        if (mfgDate > today) { alert("Manufacturing date cannot be in the future!"); return; }
+        if (expiryDate <= mfgDate) { alert("Expiry date must be after the manufacturing date!"); return; }
+        
+        const res = await API.addToCart(user.id, productId, 1, expiryDate, mfgDate);
+        if (res.success) {
+            alert('Item added to cart!');
+            modal.style.display = 'none';
+        }
+    };
+
+    window.handleMfgChange = (productId) => {
+        const mfgInput = document.getElementById(`mfg-${productId}`);
+        const expInput = document.getElementById(`exp-${productId}`);
+        if (!mfgInput.value) return;
+        const mfgDate = new Date(mfgInput.value);
+        mfgDate.setDate(mfgDate.getDate() + 90);
+        expInput.value = mfgDate.toISOString().split('T')[0];
+    };
+
+    window.handleModalDateChange = () => {
+        const mfgInput = document.getElementById('modalMfg');
+        const expInput = document.getElementById('modalExp');
+        if (!mfgInput.value) return;
+        const mfgDate = new Date(mfgInput.value);
+        mfgDate.setDate(mfgDate.getDate() + 90);
+        expInput.value = mfgDate.toISOString().split('T')[0];
+    };
+
+    window.viewDetails = async (productId) => {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            document.getElementById('modalImg').src = product.image_url;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = `₹${product.price} per unit`;
+            document.getElementById('modalDesc').textContent = product.description;
+            
+            // Set default dates in modal
+            const now = new Date();
+            const defaultExp = new Date();
+            defaultExp.setDate(defaultExp.getDate() + 7);
+            document.getElementById('modalMfg').value = now.toISOString().split('T')[0];
+            document.getElementById('modalExp').value = defaultExp.toISOString().split('T')[0];
+            
+            document.getElementById('modalAddBtn').onclick = () => addToCart(productId, true);
+            
+            // Show modal first
+            modal.style.display = 'flex';
+
+            // Fetch Comparison Data
+            const comparisonList = document.getElementById('comparisonList');
+            comparisonList.innerHTML = '<p style="font-size: 14px; color: #888;">Fetching best deals...</p>';
+            
+            try {
+                const platforms = await API.getComparison(productId);
+                comparisonList.innerHTML = '';
+                
+                // Find minimum price
+                const minPrice = Math.min(...platforms.map(p => p.price));
+                
+                platforms.forEach(p => {
+                    const isBest = p.price === minPrice;
+                    const row = document.createElement('div');
+                    row.className = `comparison-row ${isBest ? 'best-deal' : ''}`;
+                    row.innerHTML = `
+                        <div class="platform-info">
+                            <span class="platform-name">${p.name}</span>
+                            ${isBest ? '<span class="best-badge">Best Deal</span>' : ''}
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="platform-price">₹${p.price}</span>
+                            ${p.name !== 'SmartGroc' ? `<a href="${p.url}" target="_blank" class="btn-buy-now">Buy</a>` : '<span style="font-size:12px; color:#4CAF50; font-weight:bold;">Local</span>'}
+                        </div>
+                    `;
+                    comparisonList.appendChild(row);
+                });
+            } catch (err) {
+                comparisonList.innerHTML = '<p style="color: red; font-size: 12px;">Failed to load comparison data.</p>';
+            }
+        }
+    };
+
+    document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+    window.onclick = (event) => { if (event.target == modal) modal.style.display = 'none'; };
+
+    renderProducts(products);
+});
+</script>
+</body>
+</html>

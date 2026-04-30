@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - SmartGroc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F2F8F2;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+    /* Dark Theme */
+    body.dark-theme { background: #1a1a2e; color: #e0e0e0; }
+    body.dark-theme header { background: #16213e; border-bottom-color: #0f3460; }
+    body.dark-theme header h1 { color: #4ade80; }
+    body.dark-theme nav ul li a { color: #a0aec0; }
+    body.dark-theme .profile-dropdown { background: #16213e; }
+    body.dark-theme .profile-dropdown a { color: #e0e0e0; border-color: #0f3460; }
+    body.dark-theme .profile-dropdown a:hover { background: #1a1a2e; }
+    body.dark-theme .profile-dropdown .logout-link { color: #f87171; }
+    body.dark-theme .contact-card { background: #16213e; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+    body.dark-theme label { color: #a0c4a0; }
+    body.dark-theme input, body.dark-theme textarea { background: #1a1a2e; border-color: #0f3460; color: #e0e0e0; }
+    body.dark-theme input:focus, body.dark-theme textarea:focus { border-color: #4ade80; }
+    body.dark-theme .contact-info-box { background: #1e2d4a; border-color: #0f3460; }
+    body.dark-theme .contact-info-box p { color: #a0c4a0; }
+    body.dark-theme footer { background: #0f1629; }
+
+    /* Header */
+    header {
+      background: #4CAF50;
+      padding: 25px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    header h1.logo { color: white; font-size: 38px; margin: 0; font-weight: 800; letter-spacing: -1.5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+    header h1.logo span { color: #FF9900; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; }
+    nav ul li a {
+      text-decoration: none; color: #222; font-weight: bold; transition: color 0.2s;
+    }
+    nav ul li a:hover { text-decoration: underline; }
+    nav ul li a.active { color: white; }
+
+    /* Profile Dropdown */
+    .profile-nav-wrapper { position: relative; display: flex; align-items: center; }
+    .profile-nav-avatar {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover; cursor: pointer;
+      border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s; background: #e8f5e9;
+    }
+    .profile-nav-avatar:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .profile-dropdown {
+      display: none; position: absolute; top: 54px; right: 0;
+      background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      min-width: 190px; z-index: 1000; overflow: hidden; animation: fadeSlideIn 0.18s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .profile-dropdown.open { display: block; }
+    .profile-dropdown-header {
+      background: #4CAF50; color: white; padding: 14px 18px 10px; font-weight: 600; font-size: 14px;
+    }
+    .profile-dropdown-header small { font-weight: 400; font-size: 12px; opacity: 0.85; display: block; }
+    .profile-dropdown a {
+      display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+      color: #333; text-decoration: none; font-size: 14px; font-weight: 500;
+      border-bottom: 1px solid #f5f5f5; transition: background 0.15s;
+    }
+    .profile-dropdown a:last-child { border-bottom: none; }
+    .profile-dropdown a:hover { background: #f5faf5; }
+    .profile-dropdown .logout-link { color: #e53935; }
+    .profile-dropdown .logout-link:hover { background: #fff5f5; }
+
+    /* Hero */
+    .contact-hero {
+      background: linear-gradient(135deg, #4CAF50 0%, #1b5e20 100%);
+      color: white;
+      text-align: center;
+      padding: 50px 20px 40px;
+    }
+    .contact-hero h2 { font-size: 32px; margin: 0 0 10px; }
+    .contact-hero p { font-size: 16px; opacity: 0.9; margin: 0; }
+
+    /* Layout */
+    .contact-layout {
+      max-width: 860px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 28px;
+      padding: 0 20px;
+    }
+
+    /* Info Box */
+    .contact-info-box {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+      padding: 32px 26px;
+    }
+    .contact-info-box h3 {
+      color: #218a3b;
+      font-size: 18px;
+      margin: 0 0 20px;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .info-icon { font-size: 24px; }
+    .info-item p { margin: 0; font-size: 14px; color: #555; line-height: 1.5; }
+    .info-item strong { color: #218a3b; display: block; margin-bottom: 2px; }
+
+    /* Form Card */
+    .contact-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+      padding: 36px 34px;
+    }
+    .contact-card h3 { color: #218a3b; font-size: 20px; margin: 0 0 22px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #444; }
+    input, textarea {
+      width: 100%; padding: 11px 14px; margin-bottom: 16px;
+      border: 1.5px solid #d4edda; border-radius: 8px;
+      font-family: inherit; font-size: 14px;
+      transition: border 0.2s, background 0.3s;
+      background: #f9fdf9;
+    }
+    input:focus, textarea:focus { outline: none; border-color: #4CAF50; background: white; }
+    textarea { resize: vertical; min-height: 110px; }
+    .submit-btn {
+      width: 100%; padding: 13px 20px;
+      background: #4CAF50; color: white; border: none;
+      border-radius: 8px; cursor: pointer; font-size: 16px;
+      font-weight: 600; font-family: inherit;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .submit-btn:hover { background: #388E3C; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #218a3b; color: white; padding: 13px 30px;
+      border-radius: 30px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 9999;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    footer {
+      background: #333; color: #4CAF50;
+      text-align: center; padding: 20px; margin-top: 20px;
+    }
+    footer a { color: #4CAF50; text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="logo">SmartGroc<span>.com</span></h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="cart.html">My Groceries</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="smart-suggestions.html">Suggestions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li>
+          <div class="profile-nav-wrapper">
+            <img id="navProfileAvatar" class="profile-nav-avatar" src="" alt="Profile" onclick="toggleProfileDropdown(event)">
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="profile-dropdown-header">
+                <span id="dropdownName">My Account</span>
+                <small id="dropdownEmail"></small>
+              </div>
+              <a href="profile.html">&#128100; My Profile</a>
+              <a href="#" class="logout-link" onclick="doLogout(event)">&#128682; Logout</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+<!-- Hero -->
+<div class="contact-hero">
+  <h2>📬 Get In Touch</h2>
+  <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+</div>
+
+<!-- Layout -->
+<div class="contact-layout">
+
+  <!-- Info Box -->
+  <div class="contact-info-box">
+    <h3>📍 Contact Info</h3>
+    <div class="info-item">
+      <div class="info-icon">📧</div>
+      <p><strong>Email</strong>support@smartgroc.com</p>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <p><strong>Phone</strong>+91 91000 00000</p>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <p><strong>Address</strong>SmartGroc HQ, Gujarat, India</p>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <p><strong>Working Hours</strong>Mon–Fri, 9 AM – 6 PM IST</p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="contact-card">
+    <h3>✉️ Send a Message</h3>
+    <form id="contactForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="e.g. Dhruvi Dobariya" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="How can we help?" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit" class="submit-btn">🚀 Send Message</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>&copy; 2025 SmartGroc. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Contact Form
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      showToast('✅ Message sent! We\'ll get back to you soon.');
+      form.reset();
+    });
+  });
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>

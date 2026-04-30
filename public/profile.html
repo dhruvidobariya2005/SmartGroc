@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile & Settings - SmartGroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F2F8F2;
+      transition: background 0.3s, color 0.3s;
+    }
+    header {
+      background: #4CAF50;
+      padding: 25px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e5e5;
+      transition: background 0.3s;
+    }
+    header h1.logo { margin: 0; font-size: 38px; font-weight: 800; color: white; letter-spacing: -1.5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+    header h1.logo span { color: #FF9900; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; }
+    nav ul li a {
+      text-decoration: none;
+      color: #222;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { text-decoration: underline; }
+
+    /* Profile card */
+    main {
+      max-width: 600px;
+      margin: 35px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    /* ===== DARK THEME ===== */
+    body.dark-theme {
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    body.dark-theme header {
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+    }
+    body.dark-theme header h1 { color: #4ade80; }
+    body.dark-theme header h1 span { color: #FF9900; }
+    body.dark-theme nav ul li a { color: #a0aec0; }
+    body.dark-theme nav ul li a:hover { color: #4ade80; }
+    body.dark-theme main {
+      background: #16213e;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      color: #e0e0e0;
+    }
+    body.dark-theme label { color: #a0c4a0 !important; }
+    body.dark-theme input,
+    body.dark-theme select {
+      background: #1a1a2e;
+      border-color: #0f3460;
+      color: #e0e0e0;
+    }
+    body.dark-theme input:focus,
+    body.dark-theme select:focus { border-color: #4ade80; }
+    body.dark-theme h2 { color: #4ade80 !important; }
+    body.dark-theme .photo-name { color: #4ade80 !important; }
+    body.dark-theme .photo-email { color: #a0aec0 !important; }
+    body.dark-theme .profile-dropdown { background: #16213e; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+    body.dark-theme .profile-dropdown-header { background: #0f3460; }
+    body.dark-theme .profile-dropdown a { color: #e0e0e0; border-color: #0f3460; }
+    body.dark-theme .profile-dropdown a:hover { background: #1a1a2e; }
+    body.dark-theme .profile-dropdown .logout-link { color: #f87171; }
+
+    /* Theme preview toggle cards */
+
+    /* Profile Avatar in Navbar */
+    .profile-nav-wrapper { position: relative; display: flex; align-items: center; }
+    .profile-nav-avatar {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover; cursor: pointer;
+      border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s; background: #e8f5e9;
+    }
+    .profile-nav-avatar:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .profile-dropdown {
+      display: none; position: absolute; top: 54px; right: 0;
+      background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      min-width: 190px; z-index: 1000; overflow: hidden; animation: fadeSlideIn 0.18s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .profile-dropdown.open { display: block; }
+    .profile-dropdown-header {
+      background: #4CAF50; color: white; padding: 14px 18px 10px; font-weight: 600; font-size: 14px;
+    }
+    .profile-dropdown-header small { font-weight: 400; font-size: 12px; opacity: 0.85; display: block; }
+    .profile-dropdown a {
+      display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+      color: #333; text-decoration: none; font-size: 14px; font-weight: 500;
+      border-bottom: 1px solid #f5f5f5; transition: background 0.15s;
+    }
+    .profile-dropdown a:last-child { border-bottom: none; }
+    .profile-dropdown a:hover { background: #f5faf5; }
+    .profile-dropdown .logout-link { color: #e53935; }
+    .profile-dropdown .logout-link:hover { background: #fff5f5; }
+
+    /* Photo Upload */
+    .photo-section { text-align: center; margin-bottom: 28px; }
+    .photo-wrapper { position: relative; display: inline-block; margin-bottom: 12px; }
+    .profile-photo {
+      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #4CAF50; box-shadow: 0 4px 16px rgba(76,175,80,0.25);
+      background: #e8f5e9; display: block;
+    }
+    .photo-edit-btn {
+      position: absolute; bottom: 4px; right: 4px; background: #4CAF50; color: white;
+      border: 3px solid white; border-radius: 50%; width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      font-size: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: background 0.2s;
+    }
+    .photo-edit-btn:hover { background: #388E3C; }
+    #photoInput { display: none; }
+    .photo-name { font-size: 20px; font-weight: 600; color: #218a3b; margin-bottom: 2px; }
+    .photo-email { font-size: 13px; color: #888; }
+    .remove-photo-btn {
+      background: none; border: 1px solid #e53935; color: #e53935;
+      border-radius: 6px; padding: 5px 14px; font-size: 12px; cursor: pointer;
+      margin-top: 8px; font-family: inherit; transition: background 0.2s;
+    }
+    .remove-photo-btn:hover { background: #fff5f5; }
+
+    h2 { color: #4CAF50; text-align: center; margin-bottom: 22px; font-size: 20px; }
+    label { display: block; margin-top: 10px; font-weight: 600; font-size: 14px; color: #444; }
+    input, select {
+      width: 100%; padding: 10px 14px; margin: 5px 0 14px 0;
+      border-radius: 8px; border: 1px solid #ccc; font-family: inherit;
+      font-size: 14px; transition: border 0.2s, background 0.3s, color 0.3s;
+    }
+    input:focus, select:focus { outline: none; border-color: #4CAF50; }
+    .save-btn {
+      width: 100%; padding: 12px 20px; background: #4CAF50; color: white;
+      border: none; border-radius: 8px; cursor: pointer; font-size: 16px;
+      font-weight: 600; font-family: inherit; transition: background 0.2s, transform 0.1s;
+    }
+    .save-btn:hover { background: #388E3C; transform: translateY(-1px); }
+    .save-btn:active { transform: translateY(0); }
+    .toast {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #218a3b; color: white; padding: 12px 28px;
+      border-radius: 30px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18); z-index: 9999;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Cropper Modal */
+    #cropperModal {
+      display: none;
+      position: fixed;
+      z-index: 10001;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(4px);
+    }
+    .cropper-container-box {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    body.dark-theme .cropper-container-box {
+      background: #16213e;
+      color: #e0e0e0;
+    }
+    .cropper-header {
+      padding: 18px 22px;
+      font-weight: 600;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    body.dark-theme .cropper-header { border-bottom-color: #0f3460; }
+    .cropper-body {
+      padding: 20px;
+      max-height: 400px;
+      overflow: hidden;
+      background: #f8f8f8;
+    }
+    body.dark-theme .cropper-body { background: #1a1a2e; }
+    #cropperImg {
+      max-width: 100%;
+      display: block;
+    }
+    .cropper-footer {
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      border-top: 1px solid #eee;
+    }
+    body.dark-theme .cropper-footer { border-top-color: #0f3460; }
+    .crop-btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .crop-cancel {
+      background: #f1f1f1;
+      color: #444;
+      border: none;
+    }
+    body.dark-theme .crop-cancel { background: #0f3460; color: #a0aec0; }
+    .crop-save {
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+    .crop-cancel:hover, .crop-save:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1 class="logo">SmartGroc<span>.com</span></h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="cart.html">My Groceries</a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="smart-suggestions.html">Suggestions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="profile-nav-wrapper" id="profileNavWrapper">
+          <img id="navProfileAvatar" class="profile-nav-avatar" src="" alt="Profile" onclick="toggleProfileDropdown(event)">
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-dropdown-header">
+              <span id="dropdownName">My Account</span>
+              <small id="dropdownEmail"></small>
+            </div>
+            <a href="profile.html" class="active">&#128100; My Profile</a>
+            <a href="#" class="logout-link" onclick="doLogout(event)">&#128682; Logout</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Profile Photo Section -->
+  <div class="photo-section">
+    <div class="photo-wrapper">
+      <img id="profilePhoto" class="profile-photo" src="" alt="Profile Photo">
+      <label for="photoInput" class="photo-edit-btn" title="Change Photo">&#9998;</label>
+      <input type="file" id="photoInput" accept="image/*">
+    </div>
+    <div class="photo-name" id="displayName">User</div>
+    <div class="photo-email" id="displayEmail"></div>
+    <button class="remove-photo-btn" id="removePhotoBtn" onclick="removePhoto()" style="display:none;">Remove Photo</button>
+  </div>
+
+  <h2>Edit Your Profile</h2>
+  <form id="profileForm">
+    <label>Username</label>
+    <input type="text" id="username" required>
+    <label>Email</label>
+    <input type="email" id="email" required>
+    <label>Preferred Language</label>
+    <select id="language">
+      <option value="English">English</option>
+      <option value="Hindi">Hindi</option>
+      <option value="Gujarati">Gujarati</option>
+      <option value="Spanish">Spanish</option>
+    </select>
+
+    <label>Theme</label>
+    <select id="themeSelect" onchange="selectTheme(this.value)">
+      <option value="Light">Light Mode</option>
+      <option value="Dark">Dark Mode</option>
+    </select>
+
+    <button type="submit" class="save-btn">Save Changes</button>
+  </form>
+</main>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Cropper Modal -->
+<div id="cropperModal">
+  <div class="cropper-container-box">
+    <div class="cropper-header">
+      <span>Crop Profile Photo</span>
+      <span style="cursor:pointer;" onclick="closeCropper()">&times;</span>
+    </div>
+    <div class="cropper-body">
+      <img id="cropperImg" src="">
+    </div>
+    <div class="cropper-footer">
+      <button class="crop-btn crop-cancel" onclick="closeCropper()">Cancel</button>
+      <button class="crop-btn crop-save" id="saveCroppedBtn">Crop & Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+  // user variable is already available from common.js logic conceptually, 
+  // but we'll redeclare or use the one from localStorage for local form logic.
+  const currentUser = API.getUser();
+  if (!currentUser) { window.location.href = 'login.html'; }
+
+  const form = document.getElementById('profileForm');
+  const profilePhotoDisplay = document.getElementById('profilePhoto');
+  const photoInput = document.getElementById('photoInput');
+  const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+  const defaultAvatarSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23c8e6c9'/><circle cx='50' cy='38' r='18' fill='%234CAF50'/><ellipse cx='50' cy='85' rx='30' ry='20' fill='%234CAF50'/></svg>`;
+
+  function updateAvatarUI() {
+    const photo = localStorage.getItem('profilePhoto') || null;
+    profilePhotoDisplay.src = photo || defaultAvatarSVG;
+    removePhotoBtn.style.display = photo ? 'inline-block' : 'none';
+    const navAvatar = document.getElementById('navProfileAvatar');
+    if (navAvatar) navAvatar.src = photo || defaultAvatarSVG;
+  }
+
+  // Load user info
+  if (currentUser) {
+    document.getElementById('username').value = currentUser.username || '';
+    document.getElementById('email').value = currentUser.email || '';
+    document.getElementById('displayName').textContent = currentUser.username || 'User';
+    document.getElementById('displayEmail').textContent = currentUser.email || '';
+    
+    const savedTheme = localStorage.getItem('appTheme') || 'Light';
+    document.getElementById('themeSelect').value = savedTheme;
+  }
+  updateAvatarUI();
+
+  function selectTheme(theme) {
+    if (theme === 'Dark') {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
+    localStorage.setItem('appTheme', theme);
+  }
+
+  let cropper;
+  const cropperModal = document.getElementById('cropperModal');
+  const cropperImg = document.getElementById('cropperImg');
+
+  // Photo Upload
+  photoInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { showToast('Please select an image file!'); return; }
+    
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      cropperImg.src = e.target.result;
+      cropperModal.style.display = 'flex';
+      
+      if (cropper) cropper.destroy();
+      cropper = new Cropper(cropperImg, {
+        aspectRatio: 1,
+        viewMode: 1,
+        guides: false,
+        center: true,
+        highlight: false,
+        background: false,
+        autoCropArea: 0.8,
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function closeCropper() {
+    cropperModal.style.display = 'none';
+    if (cropper) cropper.destroy();
+    photoInput.value = '';
+  }
+
+  document.getElementById('saveCroppedBtn').addEventListener('click', function() {
+    if (!cropper) return;
+    const canvas = cropper.getCroppedCanvas({
+      width: 300,
+      height: 300
+    });
+    const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+    localStorage.setItem('profilePhoto', croppedDataUrl);
+    updateAvatarUI();
+    closeCropper();
+    showToast('Profile photo updated! ✓');
+  });
+
+  function removePhoto() {
+    localStorage.removeItem('profilePhoto');
+    updateAvatarUI();
+    showToast('Profile photo removed.');
+  }
+
+  // Save Profile
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    currentUser.username = document.getElementById('username').value;
+    currentUser.email = document.getElementById('email').value;
+    localStorage.setItem('user', JSON.stringify(currentUser));
+    
+    document.getElementById('displayName').textContent = currentUser.username;
+    document.getElementById('displayEmail').textContent = currentUser.email;
+    document.getElementById('dropdownName').textContent = currentUser.username;
+    document.getElementById('dropdownEmail').textContent = currentUser.email;
+    
+    showToast('Profile updated successfully! ✓');
+  });
+
+  // Toast
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+
+</body>
+</html>

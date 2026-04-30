@@ -1,0 +1,924 @@
+{
+  "users": [
+    {
+      "id": 1776090309634,
+      "username": "dhruvi",
+      "email": "dhruvidobariya2005@gmail.com",
+      "password": "$2b$10$rQY6dWKIJnXb6dfMn9/Z6e8AaQ8cypdiUf3UmuggebF.bUd9qFTfe"
+    },
+    {
+      "id": 1776133145160,
+      "username": "testuser",
+      "email": "test@example.com",
+      "password": "$2b$10$s2eSwlRhkIRZeSSrxtSXsek0nHz8VFhMFehYC.p591Nk0rZgXstSe"
+    },
+    {
+      "id": 1777037679604,
+      "username": "testcrop",
+      "email": "testcrop@example.com",
+      "password": "$2b$10$KNQl94hw6lY1j7F/KM1eOu3dheAFR7s6leszrpNpVLvofocllkMAC"
+    },
+    {
+      "id": 1777037757480,
+      "username": "testcrop2",
+      "email": "testcrop2@example.com",
+      "password": "$2b$10$uKQKNFvtJmO/ode.auVHLePXFPIIFX2DnKLtw7Kp31LH4/6jA9xEm"
+    },
+    {
+      "id": 1777039061312,
+      "username": "tester123",
+      "email": "tester123@example.com",
+      "password": "$2b$10$Js2nsgVFyXfgGTQfFsY6yOJH/zlSpk1etikRdZrpdl5cHryJAmp5u"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Fresh Tomatoes",
+      "price": 60,
+      "description": "Organic ripe tomatoes, perfect for salads.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Tomatoes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 2,
+      "name": "Crisp Apples",
+      "price": 120,
+      "description": "Juicy red apples delivered fresh.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Crisp%20Apples%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 3,
+      "name": "Fresh Milk",
+      "price": 50,
+      "description": "Pure cow's milk, farm fresh and nutritious.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Milk%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 4,
+      "name": "Potatoes",
+      "price": 60,
+      "description": "Organic ripe potatoes, perfect for cooking.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Potatoes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 5,
+      "name": "Fresh Bananas",
+      "price": 40,
+      "description": "Sweet ripe bananas for your daily nutrition.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Bananas%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 6,
+      "name": "Bread",
+      "price": 30,
+      "description": "Healthy whole grain bread for your breakfast.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Bread%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Bakery"
+    },
+    {
+      "id": 7,
+      "name": "Juicy Oranges",
+      "price": 70,
+      "description": "Freshly picked oranges full of Vitamin C.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Juicy%20Oranges%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 8,
+      "name": "Juicy Lemon",
+      "price": 80,
+      "description": "Freshly picked lemon full of Vitamin C.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Juicy%20Lemon%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 9,
+      "name": "Red Onions",
+      "price": 40,
+      "description": "Fresh red onions for everyday cooking.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Red%20Onions%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 10,
+      "name": "Garlic",
+      "price": 100,
+      "description": "Aromatic garlic cloves for flavorful dishes.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Garlic%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 11,
+      "name": "Ginger",
+      "price": 120,
+      "description": "Fresh ginger root with strong aroma.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Ginger%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 12,
+      "name": "Carrots",
+      "price": 60,
+      "description": "Crunchy orange carrots packed with Vitamin A.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Carrots%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 13,
+      "name": "Cabbage",
+      "price": 40,
+      "description": "Fresh leafy green cabbage.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Cabbage%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 14,
+      "name": "Cauliflower",
+      "price": 50,
+      "description": "Fresh farm-grown cauliflower.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Cauliflower%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 15,
+      "name": "Spinach (Palak)",
+      "price": 30,
+      "description": "Rich in iron, fresh green spinach leaves.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Spinach%20(Palak)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 16,
+      "name": "Green Chilies",
+      "price": 60,
+      "description": "Spicy fresh green chilies.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Green%20Chilies%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 17,
+      "name": "Green Capsicum",
+      "price": 80,
+      "description": "Crunchy green bell peppers.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Green%20Capsicum%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 18,
+      "name": "Coriander Leaves",
+      "price": 20,
+      "description": "Fresh green coriander for garnishing.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Coriander%20Leaves%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 19,
+      "name": "Eggplant (Brinjal)",
+      "price": 45,
+      "description": "Fresh purple eggplants.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Eggplant%20(Brinjal)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 20,
+      "name": "Bottle Gourd",
+      "price": 35,
+      "description": "Healthy fresh bottle gourd.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Bottle%20Gourd%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 21,
+      "name": "Bitter Gourd",
+      "price": 50,
+      "description": "Fresh bitter gourd (Karela).",
+      "image_url": "https://tse1.mm.bing.net/th?q=Bitter%20Gourd%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 22,
+      "name": "Lady Finger",
+      "price": 60,
+      "description": "Fresh green lady fingers (Bhindi).",
+      "image_url": "https://tse1.mm.bing.net/th?q=Lady%20Finger%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 23,
+      "name": "Mint Leaves",
+      "price": 15,
+      "description": "Aromatic mint leaves (Pudina).",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mint%20Leaves%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 24,
+      "name": "Pumpkin",
+      "price": 40,
+      "description": "Sweet and fresh pumpkin.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Pumpkin%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Vegetables"
+    },
+    {
+      "id": 25,
+      "name": "Green Grapes",
+      "price": 100,
+      "description": "Sweet and seedless green grapes.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Green%20Grapes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 26,
+      "name": "Alphonso Mango",
+      "price": 200,
+      "description": "King of fruits, sweet and juicy mango.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Alphonso%20Mango%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 27,
+      "name": "Watermelon",
+      "price": 50,
+      "description": "Refreshing summer watermelon.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Watermelon%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 28,
+      "name": "Papaya",
+      "price": 60,
+      "description": "Ripe and healthy papaya.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Papaya%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 29,
+      "name": "Pineapple",
+      "price": 80,
+      "description": "Tangy and sweet fresh pineapple.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Pineapple%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 30,
+      "name": "Pomegranate",
+      "price": 150,
+      "description": "Antioxidant-rich red pomegranate.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Pomegranate%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 31,
+      "name": "Guava",
+      "price": 70,
+      "description": "Fresh green guavas.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Guava%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 32,
+      "name": "Strawberry",
+      "price": 200,
+      "description": "Sweet and sour fresh strawberries.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Strawberry%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 33,
+      "name": "Kiwi",
+      "price": 180,
+      "description": "Nutritious green kiwi fruit.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Kiwi%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 34,
+      "name": "Pear",
+      "price": 120,
+      "description": "Crunchy and sweet pears.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Pear%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Fruits"
+    },
+    {
+      "id": 35,
+      "name": "Salted Butter",
+      "price": 50,
+      "description": "Creamy and delicious salted butter.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Salted%20Butter%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 36,
+      "name": "Cheddar Cheese",
+      "price": 120,
+      "description": "Rich cheddar cheese block.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Cheddar%20Cheese%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 37,
+      "name": "Fresh Yogurt",
+      "price": 30,
+      "description": "Thick and creamy fresh yogurt.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Yogurt%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 38,
+      "name": "Paneer (Cottage Cheese)",
+      "price": 80,
+      "description": "Soft and fresh paneer.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Paneer%20(Cottage%20Cheese)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 39,
+      "name": "Farm Eggs (12 pack)",
+      "price": 80,
+      "description": "Fresh and healthy farm eggs.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Farm%20Eggs%20(12%20pack)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 40,
+      "name": "Curd (500g)",
+      "price": 40,
+      "description": "Thick natural curd.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Curd%20(500g)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 41,
+      "name": "Mozzarella Cheese",
+      "price": 150,
+      "description": "Perfect melting cheese for pizzas.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mozzarella%20Cheese%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 42,
+      "name": "Ghee (500ml)",
+      "price": 300,
+      "description": "Pure cow ghee.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Ghee%20(500ml)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Dairy"
+    },
+    {
+      "id": 43,
+      "name": "Basmati Rice (1kg)",
+      "price": 120,
+      "description": "Premium long-grain basmati rice.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Basmati%20Rice%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Grains"
+    },
+    {
+      "id": 44,
+      "name": "Wheat Flour (5kg)",
+      "price": 200,
+      "description": "Whole wheat flour for soft rotis.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Wheat%20Flour%20(5kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Grains"
+    },
+    {
+      "id": 45,
+      "name": "Toor Dal (1kg)",
+      "price": 140,
+      "description": "Protein-rich yellow lentils.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Toor%20Dal%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pulses"
+    },
+    {
+      "id": 46,
+      "name": "Moong Dal (1kg)",
+      "price": 130,
+      "description": "Healthy split green gram.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Moong%20Dal%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pulses"
+    },
+    {
+      "id": 47,
+      "name": "Chana Dal (1kg)",
+      "price": 90,
+      "description": "Split bengal gram.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Chana%20Dal%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pulses"
+    },
+    {
+      "id": 48,
+      "name": "Urad Dal (1kg)",
+      "price": 150,
+      "description": "White urad dal for idli/dosa.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Urad%20Dal%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pulses"
+    },
+    {
+      "id": 49,
+      "name": "Brown Rice (1kg)",
+      "price": 100,
+      "description": "Healthy high-fiber brown rice.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Brown%20Rice%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Grains"
+    },
+    {
+      "id": 50,
+      "name": "Oats (1kg)",
+      "price": 160,
+      "description": "Healthy breakfast rolled oats.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Oats%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Grains"
+    },
+    {
+      "id": 51,
+      "name": "White Sugar (1kg)",
+      "price": 45,
+      "description": "Refined white sugar.",
+      "image_url": "https://tse1.mm.bing.net/th?q=White%20Sugar%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 52,
+      "name": "Iodized Salt (1kg)",
+      "price": 20,
+      "description": "Pure iodized salt.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Iodized%20Salt%20(1kg)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 53,
+      "name": "Sunflower Oil (1L)",
+      "price": 150,
+      "description": "Light and healthy cooking oil.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Sunflower%20Oil%20(1L)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 54,
+      "name": "Mustard Oil (1L)",
+      "price": 180,
+      "description": "Strong flavor cooking oil.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mustard%20Oil%20(1L)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 55,
+      "name": "Olive Oil (500ml)",
+      "price": 400,
+      "description": "Extra virgin olive oil.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Olive%20Oil%20(500ml)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 56,
+      "name": "Turmeric Powder",
+      "price": 50,
+      "description": "Pure haldi powder.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Turmeric%20Powder%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 57,
+      "name": "Red Chili Powder",
+      "price": 60,
+      "description": "Spicy red chili powder.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Red%20Chili%20Powder%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 58,
+      "name": "Cumin Seeds (Jeera)",
+      "price": 80,
+      "description": "Aromatic cumin seeds.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Cumin%20Seeds%20(Jeera)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 59,
+      "name": "Black Pepper",
+      "price": 100,
+      "description": "Whole black pepper seeds.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Black%20Pepper%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Pantry"
+    },
+    {
+      "id": 60,
+      "name": "Premium Tea Powder",
+      "price": 150,
+      "description": "Strong and aromatic tea leaves.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Premium%20Tea%20Powder%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 61,
+      "name": "Instant Coffee",
+      "price": 250,
+      "description": "Rich and smooth instant coffee.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Instant%20Coffee%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 62,
+      "name": "Mixed Fruit Juice",
+      "price": 110,
+      "description": "100% natural mixed fruit juice.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mixed%20Fruit%20Juice%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 63,
+      "name": "Orange Juice",
+      "price": 90,
+      "description": "Fresh orange juice.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Orange%20Juice%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 64,
+      "name": "Green Tea (Box)",
+      "price": 120,
+      "description": "Healthy green tea bags.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Green%20Tea%20(Box)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 65,
+      "name": "Mineral Water (1L)",
+      "price": 20,
+      "description": "Pure packaged drinking water.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mineral%20Water%20(1L)%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 66,
+      "name": "Cola Cold Drink",
+      "price": 40,
+      "description": "Refreshing carbonated cola.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Cola%20Cold%20Drink%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 67,
+      "name": "Energy Drink",
+      "price": 100,
+      "description": "Instant energy boosting drink.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Energy%20Drink%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Beverages"
+    },
+    {
+      "id": 68,
+      "name": "Chocolate Biscuits",
+      "price": 30,
+      "description": "Crunchy biscuits with chocolate chips.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Chocolate%20Biscuits%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 69,
+      "name": "Potato Chips",
+      "price": 20,
+      "description": "Crispy and salty potato chips.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Potato%20Chips%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 70,
+      "name": "Dark Chocolate",
+      "price": 100,
+      "description": "Rich 70% dark chocolate bar.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Dark%20Chocolate%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 71,
+      "name": "Roasted Almonds",
+      "price": 300,
+      "description": "Crunchy salted almonds.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Roasted%20Almonds%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 72,
+      "name": "Peanuts",
+      "price": 50,
+      "description": "Roasted peanuts.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Peanuts%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 73,
+      "name": "Popcorn",
+      "price": 30,
+      "description": "Instant microwave popcorn.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Popcorn%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Snacks"
+    },
+    {
+      "id": 74,
+      "name": "Burger Buns",
+      "price": 40,
+      "description": "Soft sesame burger buns.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Burger%20Buns%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Bakery"
+    },
+    {
+      "id": 75,
+      "name": "Croissant",
+      "price": 60,
+      "description": "Flaky french butter croissant.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Croissant%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Bakery"
+    },
+    {
+      "id": 76,
+      "name": "Bathing Soap",
+      "price": 35,
+      "description": "Freshness bathing soap.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Bathing%20Soap%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Personal Care"
+    },
+    {
+      "id": 77,
+      "name": "Shampoo",
+      "price": 150,
+      "description": "Hair strengthening shampoo.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Shampoo%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Personal Care"
+    },
+    {
+      "id": 78,
+      "name": "Toothpaste",
+      "price": 60,
+      "description": "Cavity protection toothpaste.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Toothpaste%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Personal Care"
+    },
+    {
+      "id": 79,
+      "name": "Hand Sanitizer",
+      "price": 50,
+      "description": "Kills 99.9% of germs.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Hand%20Sanitizer%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Personal Care"
+    },
+    {
+      "id": 80,
+      "name": "Body Lotion",
+      "price": 200,
+      "description": "Moisturizing winter body lotion.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Body%20Lotion%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Personal Care"
+    },
+    {
+      "id": 81,
+      "name": "Washing Powder",
+      "price": 120,
+      "description": "Stain remover washing powder.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Washing%20Powder%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Household"
+    },
+    {
+      "id": 82,
+      "name": "Dishwash Gel",
+      "price": 80,
+      "description": "Lemon action dishwash gel.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Dishwash%20Gel%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Household"
+    },
+    {
+      "id": 83,
+      "name": "Floor Cleaner",
+      "price": 90,
+      "description": "Disinfectant lemon floor cleaner.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Floor%20Cleaner%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Household"
+    },
+    {
+      "id": 84,
+      "name": "Trash Bags",
+      "price": 60,
+      "description": "Heavy duty garbage bags.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Trash%20Bags%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Household"
+    },
+    {
+      "id": 85,
+      "name": "Mosquito Repellent",
+      "price": 75,
+      "description": "Liquid vaporizer refill.",
+      "image_url": "https://tse1.mm.bing.net/th?q=Mosquito%20Repellent%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+      "category": "Household"
+    }
+  ],
+  "cart_items": [
+    {
+      "id": 1777304682609,
+      "user_id": 1777039061312,
+      "product_id": 1,
+      "quantity": 3,
+      "expiry_date": "2026-05-14",
+      "mfg_date": "2026-04-27"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1776132702705,
+      "userId": 1776090309634,
+      "items": [
+        {
+          "id": 1776090990390,
+          "user_id": 1776090309634,
+          "product_id": 1,
+          "quantity": 3,
+          "expiry_date": "2026-04-20",
+          "name": "Fresh Tomatoes",
+          "price": 60,
+          "description": "Organic ripe tomatoes, perfect for salads.",
+          "image_url": "assets/images/tomatoes.png",
+          "category": "Vegetables"
+        },
+        {
+          "id": 1776092053819,
+          "user_id": 1776090309634,
+          "product_id": 2,
+          "quantity": 2,
+          "expiry_date": "2026-04-20",
+          "name": "Crisp Apples",
+          "price": 120,
+          "description": "Juicy red apples delivered fresh.",
+          "image_url": "assets/images/apples.png",
+          "category": "Fruits"
+        },
+        {
+          "id": 1776092058390,
+          "user_id": 1776090309634,
+          "product_id": 4,
+          "quantity": 1,
+          "expiry_date": "2026-04-20",
+          "name": "Potatoes",
+          "price": 60,
+          "description": "Organic ripe potatoes, perfect for cooking.",
+          "image_url": "assets/images/potatoes.jpg",
+          "category": "Vegetables"
+        },
+        {
+          "id": 1776097104296,
+          "user_id": 1776090309634,
+          "product_id": 7,
+          "quantity": 1,
+          "expiry_date": "2026-04-20",
+          "name": "Juicy Oranges",
+          "price": 70,
+          "description": "Freshly picked oranges full of Vitamin C.",
+          "image_url": "assets/images/orange.jpg",
+          "category": "Fruits"
+        }
+      ],
+      "addressDetails": {
+        "name": "Dhruvi Dobariya",
+        "phone": "9106694092",
+        "address": "shree kanya vidhyalay",
+        "time": "Morning"
+      },
+      "total": 550,
+      "status": "Confirmed",
+      "createdAt": "2026-04-14T02:11:42.705Z"
+    },
+    {
+      "id": 1776173043103,
+      "userId": 1776090309634,
+      "items": [
+        {
+          "id": 1776173015243,
+          "user_id": 1776090309634,
+          "product_id": 47,
+          "quantity": 3,
+          "expiry_date": "2026-04-21",
+          "name": "Chana Dal (1kg)",
+          "price": 90,
+          "description": "Split bengal gram.",
+          "image_url": "https://placehold.co/400x400/023dde/ffffff.png?text=Chana%2BDal%2B(1kg)",
+          "category": "Pulses"
+        }
+      ],
+      "addressDetails": {
+        "name": "Dhruvi Dobariya",
+        "phone": "9106694092",
+        "address": "shree kanya vidhyalay",
+        "time": "Morning"
+      },
+      "total": 270,
+      "status": "Confirmed",
+      "createdAt": "2026-04-14T13:24:03.103Z"
+    },
+    {
+      "id": 1776227132651,
+      "userId": 1776090309634,
+      "items": [
+        {
+          "id": 1776185961192,
+          "user_id": 1776090309634,
+          "product_id": 1,
+          "quantity": 2,
+          "expiry_date": "2026-04-15",
+          "name": "Fresh Tomatoes",
+          "price": 60,
+          "description": "Organic ripe tomatoes, perfect for salads.",
+          "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Tomatoes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+          "category": "Vegetables"
+        }
+      ],
+      "addressDetails": {
+        "name": "Dhruvi Dobariya",
+        "phone": "9106694092",
+        "address": "shree",
+        "time": "Morning"
+      },
+      "total": 120,
+      "status": "Confirmed",
+      "createdAt": "2026-04-15T04:25:32.651Z"
+    },
+    {
+      "id": 1777267748620,
+      "userId": 1776090309634,
+      "items": [
+        {
+          "id": 1776235647342,
+          "user_id": 1776090309634,
+          "product_id": 3,
+          "quantity": 4,
+          "expiry_date": "2026-04-22",
+          "name": "Fresh Milk",
+          "price": 50,
+          "description": "Pure cow's milk, farm fresh and nutritious.",
+          "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Milk%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+          "category": "Dairy"
+        },
+        {
+          "id": 1777267732987,
+          "user_id": 1776090309634,
+          "product_id": 1,
+          "quantity": 1,
+          "expiry_date": "2026-04-26",
+          "name": "Fresh Tomatoes",
+          "price": 60,
+          "description": "Organic ripe tomatoes, perfect for salads.",
+          "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Tomatoes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+          "category": "Vegetables"
+        }
+      ],
+      "addressDetails": {
+        "name": "Dobariya arpit",
+        "phone": "08849490657",
+        "address": "Near santiniketan college J.K park asray palace flor no.3 room no. 304",
+        "time": "Morning"
+      },
+      "total": 260,
+      "status": "Confirmed",
+      "createdAt": "2026-04-27T05:29:08.620Z"
+    },
+    {
+      "id": 1777304489175,
+      "userId": 1777039061312,
+      "items": [
+        {
+          "id": 1777268102006,
+          "user_id": 1777039061312,
+          "product_id": 1,
+          "quantity": 5,
+          "expiry_date": "2026-04-01",
+          "mfg_date": "2026-04-27",
+          "name": "Fresh Tomatoes",
+          "price": 60,
+          "description": "Organic ripe tomatoes, perfect for salads.",
+          "image_url": "https://tse1.mm.bing.net/th?q=Fresh%20Tomatoes%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+          "category": "Vegetables"
+        },
+        {
+          "id": 1777268189200,
+          "user_id": 1777039061312,
+          "product_id": 2,
+          "quantity": 1,
+          "expiry_date": "12024-05-04",
+          "name": "Crisp Apples",
+          "price": 120,
+          "description": "Juicy red apples delivered fresh.",
+          "image_url": "https://tse1.mm.bing.net/th?q=Crisp%20Apples%20fresh%20ingredient%20product%20photography&w=400&h=400&c=7",
+          "category": "Fruits"
+        }
+      ],
+      "addressDetails": {
+        "name": "dhruvi",
+        "phone": "9106694092",
+        "address": "skv\n",
+        "time": "Morning"
+      },
+      "total": 420,
+      "status": "Confirmed",
+      "createdAt": "2026-04-27T15:41:29.175Z"
+    }
+  ]
+}

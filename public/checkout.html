@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGroc | Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #F2F8F2;
+        }
+
+        header {
+            background: #4CAF50;
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        header h1.logo { margin: 0; font-size: 38px; font-weight: 800; color: white; letter-spacing: -1.5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        header h1.logo span { color: #FF9900; font-weight: 400; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 35px 40px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: #218a3b;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .summary-box {
+            background: #F9F9F9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 6px solid #4CAF50;
+        }
+
+        .summary-box p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .order-btn {
+            background: #FF9900;
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 15px;
+        }
+
+        .order-btn:hover {
+            background: #e07700;
+        }
+
+        .order-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">SmartGroc<span>.com</span></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="#" onclick="API.logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <div class="logo">SmartGroc<span>.com</span></div>
+        <h2>Confirm Delivery Details</h2>
+        <div id="summaryArea" class="summary-box">
+            <p>Gathering order details...</p>
+        </div>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required placeholder="Enter Your Name">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required placeholder="Enter Phone Number">
+            </div>
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" required placeholder="Full Street Address, City, Pincode"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="time">Delivery Time Slot</label>
+                <select id="time">
+                    <option value="Morning">Morning (8-12)</option>
+                    <option value="Afternoon">Afternoon (12-4)</option>
+                    <option value="Evening">Evening (4-8)</option>
+                </select>
+            </div>
+            <button type="submit" class="order-btn" id="submitBtn">Confirm Order Now</button>
+        </form>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = API.getUser();
+            if (!user) { window.location.href = 'login.html'; return; }
+
+            const cart = await API.getCart(user.id);
+            if (!cart || cart.length === 0) {
+                alert('Your cart is empty!');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(i => total += (i.price * i.quantity));
+
+            document.getElementById('summaryArea').innerHTML = `
+                <p><strong>Items:</strong> ${cart.length} Products</p>
+                <p><strong>Final Amount:</strong> <span style="color:#ff6600; font-weight:bold; font-size:1.2em;">₹${total}</span></p>
+            `;
+
+            const form = document.getElementById('orderForm');
+            const btn = document.getElementById('submitBtn');
+
+            form.onsubmit = async (e) => {
+                e.preventDefault();
+                btn.textContent = 'Wait... Saving Order';
+                btn.disabled = true;
+
+                const details = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    time: document.getElementById('time').value
+                };
+
+                try {
+                    const res = await API.createOrder(user.id, cart, details, total);
+                    if (res && res.success) {
+                        alert('Excellent! Order Confirmed.');
+                        window.location.href = 'orders.html';
+                    } else {
+                        alert('Something went wrong. Please check your network.');
+                        btn.textContent = 'Confirm Order Now';
+                        btn.disabled = false;
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Server Error. Please restart terminal with "node server.js"');
+                    btn.textContent = 'Confirm Order Now';
+                    btn.disabled = false;
+                }
+            };
+        });
+    </script>
+</body>
+
+</html>

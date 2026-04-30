@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartGroc | My Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F2F8F2;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-theme { background: #1a1a2e; color: #e0e0e0; }
+    body.dark-theme header { background: #16213e; border-bottom-color: #0f3460; }
+    body.dark-theme header h1 { color: #4ade80; }
+    body.dark-theme nav ul li a { color: #a0aec0; }
+    body.dark-theme nav ul li a.active { color: #4ade80; }
+    body.dark-theme .cart-title { color: #4ade80; }
+    body.dark-theme .cart-container { background: #16213e; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    body.dark-theme .cart-item { border-color: #0f3460; }
+    body.dark-theme .item-details h3 { color: #e0e0e0; }
+    body.dark-theme .item-details p { color: #a0aec0; }
+    body.dark-theme .profile-dropdown { background: #16213e; }
+    body.dark-theme .profile-dropdown a { color: #e0e0e0; border-color: #0f3460; }
+    body.dark-theme .profile-dropdown a:hover { background: #1a1a2e; }
+    body.dark-theme .profile-dropdown .logout-link { color: #f87171; }
+    header {
+      background: #4CAF50;
+      color: #333;
+      padding: 25px 20px 25px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    header h1.logo {
+      color: white;
+      font-size: 38px;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1.logo span {
+      color: #FF9900;
+      font-weight: 400;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+    nav ul li {
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #222;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.2s;
+    } 
+    nav ul li a.active {
+      color: white;
+      text-decoration: none;
+    }
+    nav ul li a:hover{
+      text-decoration: underline;
+    }
+    /* Profile Avatar in Navbar */
+    .profile-nav-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .profile-nav-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: #e8f5e9;
+    }
+    .profile-nav-avatar:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .profile-dropdown {
+      display: none;
+      position: absolute;
+      top: 54px;
+      right: 0;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      min-width: 190px;
+      z-index: 1000;
+      overflow: hidden;
+      animation: fadeSlideIn 0.18s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .profile-dropdown.open { display: block; }
+    .profile-dropdown-header {
+      background: #4CAF50;
+      color: white;
+      padding: 14px 18px 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .profile-dropdown-header small {
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.85;
+      display: block;
+    }
+    .profile-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid #f5f5f5;
+      transition: background 0.15s;
+    }
+    .profile-dropdown a:last-child { border-bottom: none; }
+    .profile-dropdown a:hover { background: #f5faf5; }
+    .profile-dropdown .logout-link { color: #e53935; }
+    .profile-dropdown .logout-link:hover { background: #fff5f5; }
+    .cart-title {
+      text-align: center;
+      padding: 30px 0 10px;
+      color: #218a3b;
+      font-size: 28px;
+      margin: 0;
+    }
+    .cart-container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+      padding: 30px 28px;
+    }
+    .cart-list {
+      margin-bottom: 30px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #EFEFEF;
+      gap: 26px;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .item-img {
+      width: 94px;
+      height: 94px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #F4F4F2;
+    }
+    .item-details {
+      flex: 1;
+    }
+    .item-details h3 {
+      font-size: 19px;
+      margin: 0 0 5px 0;
+    }
+    .item-details p {
+      margin: 0;
+      font-size: 14px;
+      color: #777;
+    }
+    .item-price {
+      font-size: 16px;
+      color: #FF6600;
+      font-weight: 600;
+      margin: 0 22px 0 0;
+    }
+    .item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      background: #25ba56;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .delete-btn {
+      background: #ff4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      padding: 7px 13px;
+      cursor: pointer;
+      margin-left: 16px;
+    }
+    .cart-summary {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 32px;
+      margin: 25px 0 8px 0;
+      font-size: 18px;
+    }
+    .summary-label {
+      color: #333;
+      font-weight: 600;
+      font-size: 17px;
+    }
+    .summary-total {
+      color: #ff6600;
+      font-weight: bold;
+      font-size: 22px;
+    }
+    .checkout-btn {
+      background: #FF9900;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 38px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover {
+      background: #e07700;
+    }
+    footer {
+            background-color: #333;
+            color: #4CAF50;
+            text-align: center;
+            padding: 5px;
+        }
+    footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1 class="logo">SmartGroc<span>.com</span></h1>
+     <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="cart.html" class="active">My Groceries</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="smart-suggestions.html">Suggestions</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <div class="profile-nav-wrapper">
+            <img id="navProfileAvatar" class="profile-nav-avatar" src="" alt="Profile" onclick="toggleProfileDropdown(event)">
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="profile-dropdown-header">
+                <span id="dropdownName">My Account</span>
+                <small id="dropdownEmail"></small>
+              </div>
+              <a href="profile.html">&#128100; My Profile</a>
+              <a href="#" class="logout-link" onclick="doLogout(event)">&#128682; Logout</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Cart Title -->
+  <h2 class="cart-title">My Groceries Cart</h2>
+
+  <!-- Cart List -->
+  <div class="cart-container">
+    <div class="cart-list" id="cartList">
+      <!-- Cart items will be loaded here -->
+    </div>
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <div class="summary-label">Total:</div>
+      <div class="summary-total" id="cartTotal">₹0</div>
+    </div>
+    <div style="text-align:right;">
+      <button class="checkout-btn" onclick="goToCheckout()">Continue</button>
+    </div>
+  </div>
+
+<script src="js/api.js"></script>
+<script>
+let cartData = [];
+let currentUser = null;
+
+async function loadCart() {
+    currentUser = API.getUser();
+    if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+    }
+    cartData = await API.getCart(currentUser.id);
+    renderCartUI();
+}
+
+function renderCartUI() {
+    const cartList = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+    const today = new Date();
+    
+    cartList.innerHTML = '';
+    let total = 0;
+
+    cartData.forEach(item => {
+        const itemPriceTotal = Number(item.price) * Number(item.quantity);
+        total += itemPriceTotal;
+        
+        const card = document.createElement('div');
+        card.className = 'cart-item';
+        
+        // Date formatting
+        const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : 'N/A';
+        
+        let statusBadge = '';
+        if (item.expiry_date) {
+            const expDate = new Date(item.expiry_date);
+            const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays <= 0) {
+                statusBadge = `<span style="background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">EXPIRED</span>`;
+            } else if (diffDays <= 5) {
+                statusBadge = `<span style="background: #fff3e0; color: #ef6c00; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">EXPIRING SOON (${diffDays}d)</span>`;
+            } else {
+                statusBadge = `<span style="background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">FRESH</span>`;
+            }
+        }
+
+        card.innerHTML = `
+            <img src="${item.image_url}" alt="${item.name}" class="item-img">
+            <div class="item-details">
+                <h3>${item.name} ${statusBadge}</h3>
+                <p>₹${item.price} per unit</p>
+                <div style="font-size: 13px; color: #666; margin-top: 5px;">
+                    <div>📅 Mfg: ${fmtDate(item.mfg_date)}</div>
+                    <div>⌛ Exp: ${fmtDate(item.expiry_date)}</div>
+                </div>
+            </div>
+            <div class="item-qty">
+                <button class="qty-btn" onclick="changeQuantity('${item.id}', -1)">-</button>
+                <span style="font-weight:bold; font-size:18px; margin:0 10px;">${item.quantity}</span>
+                <button class="qty-btn" onclick="changeQuantity('${item.id}', 1)">+</button>
+            </div>
+            <div class="item-price">₹${itemPriceTotal}</div>
+            <button class="delete-btn" onclick="removeItem('${item.id}')">Delete</button>
+        `;
+        cartList.appendChild(card);
+    });
+
+    cartTotal.textContent = `₹${total}`;
+}
+
+async function changeQuantity(itemId, delta) {
+    const item = cartData.find(i => i.id == itemId);
+    if (!item) return;
+    
+    const newQty = item.quantity + delta;
+    if (newQty < 1) return;
+
+    const oldQty = item.quantity;
+
+    // Optimistic UI update
+    item.quantity = newQty;
+    renderCartUI();
+
+    // Sync with server
+    try {
+        const res = await API.updateCartItem(itemId, newQty, item.expiry_date, item.mfg_date);
+        if (!res || !res.success) {
+            // Revert if server failed
+            item.quantity = oldQty;
+            renderCartUI();
+            alert('Could not update quantity. Please try again.');
+        }
+    } catch (e) {
+        // Revert on error
+        item.quantity = oldQty;
+        renderCartUI();
+        console.error('Failed to sync quantity', e);
+    }
+}
+
+async function removeItem(itemId) {
+    if (confirm('Are you sure you want to remove this item?')) {
+        const res = await API.removeFromCart(itemId);
+        if (res.success) {
+            loadCart();
+        }
+    }
+}
+
+async function goToCheckout() {
+    if (cartData.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    // Reload from server to make sure latest quantities are confirmed
+    const btn = document.querySelector('.checkout-btn');
+    btn.textContent = 'Syncing...';
+    btn.disabled = true;
+    try {
+        const freshCart = await API.getCart(currentUser.id);
+        // If fresh matches what we have, proceed
+        if (freshCart && freshCart.length > 0) {
+            window.location.href = 'checkout.html';
+        } else {
+            alert('Your cart appears to be empty on server. Please refresh.');
+            btn.textContent = 'Continue';
+            btn.disabled = false;
+        }
+    } catch(e) {
+        // Even if check fails, proceed anyway
+        window.location.href = 'checkout.html';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Apply saved theme
+  const savedTheme = localStorage.getItem('appTheme') || 'Light';
+  if (savedTheme === 'Dark') document.body.classList.add('dark-theme');
+
+  loadCart();
+  // Profile Avatar Dropdown
+  const defaultAvatar = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23c8e6c9'/><circle cx='50' cy='38' r='18' fill='%234CAF50'/><ellipse cx='50' cy='85' rx='30' ry='20' fill='%234CAF50'/></svg>`;
+  const savedPhoto = localStorage.getItem('profilePhoto');
+  const user = API.getUser();
+  document.getElementById('navProfileAvatar').src = savedPhoto || defaultAvatar;
+  if (user) {
+    document.getElementById('dropdownName').textContent = user.username || 'My Account';
+    document.getElementById('dropdownEmail').textContent = user.email || '';
+  }
+  window.toggleProfileDropdown = function(event) {
+    event.stopPropagation();
+    document.getElementById('profileDropdown').classList.toggle('open');
+  };
+  document.addEventListener('click', function() {
+    const dd = document.getElementById('profileDropdown');
+    if (dd) dd.classList.remove('open');
+  });
+  window.doLogout = function(e) {
+    e.preventDefault();
+    API.logout();
+  };
+});
+</script>
+
+  <!-- Footer -->
+ <footer>
+        <p>&copy; 2025 SmartGroc. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGroc | My Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: #F2F8F2; transition: background 0.3s, color 0.3s; }
+        body.dark-theme { background: #1a1a2e; color: #e0e0e0; }
+        body.dark-theme header { background: #16213e; }
+        body.dark-theme header h1 { color: #4ade80; }
+        body.dark-theme nav a { color: #a0aec0; }
+        body.dark-theme .orders-box { background: #16213e; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        body.dark-theme .title { color: #4ade80; }
+        body.dark-theme .order-card { background: #16213e; border-color: #0f3460; }
+        body.dark-theme .order-id { color: #e0e0e0; }
+        body.dark-theme .order-date { color: #a0aec0; }
+        body.dark-theme .info-col strong { color: #a0c4a0; }
+        body.dark-theme .info-col p { color: #a0aec0; }
+        body.dark-theme .profile-dropdown { background: #16213e; }
+        body.dark-theme .profile-dropdown a { color: #e0e0e0; border-color: #0f3460; }
+        body.dark-theme .profile-dropdown a:hover { background: #1a1a2e; }
+        body.dark-theme .profile-dropdown .logout-link { color: #f87171; }
+        header { background: #4CAF50; padding: 25px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5e5; }
+        header h1.logo { margin: 0; font-size: 38px; font-weight: 800; color: white; letter-spacing: -1.5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        header h1.logo span { color: #FF9900; font-weight: 400; }
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; }
+        nav ul li a { text-decoration: none; color: #222; font-weight: bold; transition: color 0.2s; font-size: 15px; }
+        nav ul li a:hover { text-decoration: underline; }
+        nav ul li a.active { color: white; }
+        /* Profile Avatar in Navbar */
+        .profile-nav-wrapper { position: relative; display: flex; align-items: center; }
+        .profile-nav-avatar {
+          width: 42px; height: 42px; border-radius: 50%; object-fit: cover; cursor: pointer;
+          border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+          transition: transform 0.2s, box-shadow 0.2s; background: #e8f5e9;
+        }
+        .profile-nav-avatar:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+        .profile-dropdown {
+          display: none; position: absolute; top: 54px; right: 0;
+          background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+          min-width: 190px; z-index: 1000; overflow: hidden; animation: fadeSlideIn 0.18s ease;
+        }
+        @keyframes fadeSlideIn {
+          from { opacity: 0; transform: translateY(-8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .profile-dropdown.open { display: block; }
+        .profile-dropdown-header {
+          background: #4CAF50; color: white; padding: 14px 18px 10px; font-weight: 600; font-size: 14px;
+        }
+        .profile-dropdown-header small { font-weight: 400; font-size: 12px; opacity: 0.85; display: block; }
+        .profile-dropdown a {
+          display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+          color: #333; text-decoration: none; font-size: 14px; font-weight: 500;
+          border-bottom: 1px solid #f5f5f5; transition: background 0.15s;
+        }
+        .profile-dropdown a:last-child { border-bottom: none; }
+        .profile-dropdown a:hover { background: #f5faf5; }
+        .profile-dropdown .logout-link { color: #e53935; }
+        .profile-dropdown .logout-link:hover { background: #fff5f5; }
+
+        .orders-box { 
+            max-width: 900px; 
+            margin: 40px auto; 
+            background: #fff; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1); 
+            padding: 35px 40px; 
+            box-sizing: border-box;
+        }
+
+        .title { text-align: center; color: #218a3b; font-size: 28px; margin-bottom: 30px; }
+        
+        .order-card { 
+            border: 1px solid #EDEDED; border-radius: 12px; padding: 25px; 
+            margin-bottom: 25px; background: #fff; transition: transform 0.2s ease;
+        }
+        .order-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        
+        .card-header { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .order-id { font-weight: bold; color: #333; }
+        .order-date { color: #888; font-size: 14px; }
+        
+        .status-badge { 
+            display: inline-block; padding: 6px 15px; border-radius: 20px; 
+            font-size: 14px; font-weight: bold; background: #E8F5E9; color: #2E7D32; 
+            margin-bottom: 15px; border: 1px solid #2E7D32;
+        }
+        
+        .card-body { display: flex; gap: 30px; }
+        .info-col { flex: 2; }
+        .info-col strong { color: #444; }
+        .info-col p { color: #666; margin: 5px 0; font-size: 14px; }
+        
+        .price-col { flex: 1; text-align: right; }
+        .price-label { font-size: 13px; color: #888; display: block; }
+        .price-val { font-size: 24px; font-weight: bold; color: #ff6600; }
+        
+        .empty-area { text-align: center; padding: 50px; color: #999; }
+        .return-btn { 
+            display: inline-block; background: #4CAF50; color: white; text-decoration: none; 
+            padding: 12px 30px; border-radius: 8px; font-weight: bold; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="logo">SmartGroc<span>.com</span></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="cart.html">My Groceries</a></li>
+                <li><a href="orders.html" class="active">Orders</a></li>
+                <li><a href="smart-suggestions.html">Suggestions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                  <div class="profile-nav-wrapper">
+                    <img id="navProfileAvatar" class="profile-nav-avatar" src="" alt="Profile" onclick="toggleProfileDropdown(event)">
+                    <div class="profile-dropdown" id="profileDropdown">
+                      <div class="profile-dropdown-header">
+                        <span id="dropdownName">My Account</span>
+                        <small id="dropdownEmail"></small>
+                      </div>
+                      <a href="profile.html">&#128100; My Profile</a>
+                      <a href="#" class="logout-link" onclick="doLogout(event)">&#128682; Logout</a>
+                    </div>
+                  </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="orders-box">
+        <h2 class="title">My Orders History</h2>
+        <div id="orderList">
+            <p style="text-align:center;">Checking history...</p>
+        </div>
+        <div style="text-align:center;">
+            <a href="dashboard.html" class="return-btn">Shop More Items</a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = API.getUser();
+            if(!user) { window.location.href = 'login.html'; return; }
+
+            const list = document.getElementById('orderList');
+            
+            try {
+                const orders = await API.getUserOrders(user.id);
+
+                if(!orders || orders.length === 0) {
+                    list.innerHTML = '<div class="empty-area"><p>No orders found yet. Start shopping!</p></div>';
+                    return;
+                }
+
+                // Show Newest First
+                orders.sort((a,b) => b.id - a.id);
+
+                list.innerHTML = '';
+                orders.forEach(order => {
+                    const dt = new Date(order.createdAt).toLocaleDateString();
+                    const card = document.createElement('div');
+                    card.className = 'order-card';
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <span class="order-id">Order ID: #${order.id.toString().slice(-6)}</span>
+                            <span class="order-date">${dt}</span>
+                        </div>
+                        <div class="status-badge">Order Confirmed ✓</div>
+                        <div class="card-body">
+                            <div class="info-col">
+                                <strong>Ship to:</strong>
+                                <p>${order.addressDetails.name}</p>
+                                <p>${order.addressDetails.address}</p>
+                                <p>Contact: ${order.addressDetails.phone}</p>
+                            </div>
+                            <div class="price-col">
+                                <span class="price-label">Paid Amount</span>
+                                <span class="price-val">₹${order.total}</span>
+                            </div>
+                        </div>
+                    `;
+                    list.appendChild(card);
+                });
+            } catch(e) {
+                console.error(e);
+                list.innerHTML = '<p style="text-align:center; color:red;">Connection Error. Restart Server.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
